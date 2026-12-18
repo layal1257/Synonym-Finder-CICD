@@ -3,7 +3,7 @@
 set -e
 
 echo "Adding project files..."
-git add index.php db.php style.css push.sh
+git add index.php db.php style.css push.sh Dockerfile
 
 echo "Creating commit..."
 git commit -m "${1:-Update Synonym Finder}"
