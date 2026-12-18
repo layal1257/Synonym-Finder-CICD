@@ -36,8 +36,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 </head>
 <body>
 
-    <div class="container">
-        <h1>Synonym Finder</h1>
+    <div class="container">pwd
+git --version
+git config --global user.name
+git config --global user.email
+        <h1>Synonym Finder V2</h1>
         <p>Discover another word with the same meaning.</p>
 
         <form method="POST">
