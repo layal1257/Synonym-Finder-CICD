@@ -6,12 +6,20 @@ $result = "";
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     $word = trim($_POST["word"] ?? "");
+    if ($word === "") {
+    $result = "Please enter a valid word!";
+} else {
 
-    $stmt = $conn->prepare(
-        "SELECT synonym FROM synonyms WHERE word = ?"
-    );
+  $stmt = $conn->prepare(
+    "SELECT CASE
+        WHEN word = ? THEN synonym
+        ELSE word
+     END AS synonym
+     FROM synonyms
+     WHERE word = ? OR synonym = ?"
+);
 
-    $stmt->bind_param("s", $word);
+$stmt->bind_param("sss", $word, $word, $word);
     $stmt->execute();
 
     $data = $stmt->get_result();
@@ -23,7 +31,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $result = "Word not found!";
     }
 
-    $stmt->close();
+    $stmt->close();}
 }
 ?>
 <!DOCTYPE html>
@@ -46,6 +54,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                    required>
 
             <button type="submit">Search</button>
+            <button type="button"
+        onclick="window.location.href=window.location.pathname">
+    Clear
+</button>
         </form>
         <?php if ($result !== ""): ?>
     <div class="result">
